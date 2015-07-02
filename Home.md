@@ -32,3 +32,7 @@ iTween은 상당히 강력한 기능을 가지고 있으나, 현재 iTween은 �
 iTween기능을 Following
 - 곡선 패스 애니메이션
 - 에디터
+
+설치 방법
+  아래의 유니티 패키지를 다운로드하여 임포트할 것.
+https://github.com/unseon/FFani.Mation/raw/master/FFaniMation.unitypackage
