@@ -34,5 +34,5 @@ iTween기능을 Following
 - 에디터
 
 설치 방법
-  아래의 유니티 패키지를 다운로드하여 임포트할 것.
+- 아래의 유니티 패키지를 다운로드하여 임포트할 것.
 https://github.com/unseon/FFani.Mation/raw/master/FFaniMation.unitypackage
