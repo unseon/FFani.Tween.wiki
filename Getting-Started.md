@@ -167,7 +167,20 @@ FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
 - to만 지정할 경우: 현재 값에서 to 값으로 애니메이션 실행
 - from만 지정할 경우: from 값에서 현재 값으로 애니메이션 실행
 
-### Step 5. 딜레이
+### Step 5. Easing 커브 설정
+FFaniMation.easingCurve에서 설정한다.
+```
+		FFani.Mation (
+			target: transform,
+			propertyName: "px",
+			to: 5.0f,
+			delay: 2.0f,
+			duration: 2.0f,
+			// Easing 커브를 설정
+			easingCurve: FFaniEasing.OutCubic
+		).Start ();
+``` 
+### Step 6. 딜레이
 애니메이션을 딜레이 시키는 방법에는 두 가지가 있다.
 
 #### 1. FFaniMation.delay
@@ -205,7 +218,7 @@ FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
 		).Start ();
 ```
 
-### 콜백
+### Step 7. 콜백
 콜백 메커니즘에는 두 종류를 제공한다.
 #### 1. Remind
 FFaniMation.Remind를 이용하여 아래와 같이 람다를 등록한면 애니메이션 종료 후 람다가 실행된다.
@@ -223,7 +236,7 @@ FFaniMation.Remind를 이용하여 아래와 같이 람다를 등록한면 애�
 			}
 		).Start ();
 ```
-만약 종료시 뿐만 아니라 시작시, 도중정지시 콜백을 실행하고 싶다면 Remind 부분을 아래와 같이 작성한다.
+만약 종료시 뿐만 아니라 시작시, 도중 정지시 콜백을 실행하고 싶다면 Remind 부분을 아래와 같이 작성한다.
 ```
 		).Remind(
 			onStarted:	()=> {
@@ -261,7 +274,7 @@ FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 			)
 		).Start ();
 ```
-### FFani.Prompt
+### Step 7.  FFani.Prompt
 만약 순차 애니메이션 도중 특정 프로퍼티를 애니메이션 없이 즉시 바꿀 경우 FFani.Promt를 이용하면 편리하다.
 물론 위의 콜백 기능을 사용할 수도 있다.
 ```
