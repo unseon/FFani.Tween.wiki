@@ -42,9 +42,9 @@
 ```
 
 #### iTween과의 차이점
-만약 GameObject.Transform만을 애니메이션 시킨다면 iTween쪽이 보다 깔끔하게 작성할 수 있다.
 - FFani.Mation의 경우 대상 컴포넌트를 명확히 지정해 주어야 한다.
 - 대상 프로퍼티 이름을 명확히 지정해 주어야 한다.
+만약 GameObject.Transform만을 애니메이션 시킨다면 iTween쪽이 보다 깔끔하게 작성할 수 있다.  그러나 대상을 위와같이 명확히 함으로써 Component의 타입에 관계없이 public property에 접근이 가능하다. 위와 같은 문제점을 보완하기 위해 축약형을 도입하였다. 
 
 ### Step 2. propertyName 지정시 축약형을 이용
 오브젝트를 x, y, z 축 기준으로 회전하려면 아래와 같이 한다.
@@ -57,12 +57,13 @@ FFani.Mation (
     duration: 2.0f
 ).Start ();
 ```
-Transform.localRotation이 Quaternion형이기 때문에 eulerAngles를 이용하여 축 방향 회전이 가능하다.
-단순히 회전하나 시키는 데 이런 식으로 변수를 지정하면 매우 귀찮기 때문에 Transform에 한해서 축약형을 제공한다.
+Transform.localRotation이 Quaternion형이기 때문에 eulerAngles를 이용하여 축 방향 회전을 시켜야 한다.
+단순히 회전 하나 시키는 데에 이런 식으로 변수를 지정하면 매우 귀찮기 때문에 Transform에 한해서 축약형을 제공한다.
 
 ```
 FFani.Mation (
     target: transform,
+    // "localRotation.eulerAngles.y"의 축약형
     propertyName: "lry",
     to: 360.0f,
     duration: 2.0f
