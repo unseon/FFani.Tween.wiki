@@ -22,10 +22,26 @@ https://github.com/unseon/FFani.Mation/raw/master/FFaniMation.unitypackage
 #### 현재의 iTween의 문제점
 iTween은 상당히 강력한 기능을 가지고 있으나, 현재 iTween은 아래와 같은 문제가 있다.
 
-1. 사용할 수 있는 컴포넌트가 제한
-2. iTween 애니메이션을 이어 붙여서 사용하는 등의 구조화하기가 힘듬
-3. 불편한 콜백
-4. 코드 가독성
+- 사용가능한 컴포넌트가 제한
+- iTween 애니메이션을 이어 붙여서 사용하는 등의 구조화하기가 힘듬
+- 불편한 콜백
+- 코드 가독성
+
+##### 상세 설명
+1. 사용가능한 컴포넌트가 제한
+iTween에서 조작 가능한 컴포넌트는 아래가 전부 
+- Transform
+- Rigidbody
+- GUITexture
+- GUIText
+- Renderer
+- Right
+안타깝게도 새로운 GUI 컴포넌트는 하나도 지원하지 않으며, 유저가 새로 작성한 Behaviour에도 접근할 수 없다.
+
+이에 비해 FFani.Mation은 Reflection을 통해 컴포넌트의 멤버에 접근하기 때문에 제한이 없다.
+무엇보다 새로운 GUI 컴포넌트들에 접근 가능한 것은 큰 장점.
+
+
 
 #### 앞으로의 과제
 툴킷 자체의 완성도를 높임
