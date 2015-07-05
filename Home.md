@@ -18,6 +18,7 @@
 https://github.com/unseon/FFani.Mation/raw/master/FFaniMation.unitypackage
 
 ### 사용 방법
+[[Getting Started]] 페이지를 참조할 것
 
 ### 현재의 iTween의 문제점
 iTween은 상당히 강력한 기능을 가지고 있으나, 현재 iTween은 아래와 같은 문제가 있다.
