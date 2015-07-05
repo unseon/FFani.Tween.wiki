@@ -1,5 +1,5 @@
-#### First Step
-
+### First Step. 기본 이동
+#### 순서
 1. Unity에서 새 Scene을 작성한다.
 2. FFani.Mation을 임포트한다.
 3. 새 큐브를 하나 생성한다. Position을 0, 0, 0으로 한다.
@@ -40,3 +40,8 @@
 		// FFaniMation.Start() 메서드로 애니메이션을 실행한다. 
 		).Start ();
 ```
+
+#### iTween과의 차이점
+만약 GameObject.Transform만을 애니메이션 시킨다면 iTween쪽이 보다 깔끔하게 작성할 수 있다.
+- FFani.Mation의 경우 대상 컴포넌트를 명확히 지정해 주어야 한다.
+- 대상 프로퍼티 이름을 명확히 지정해 주어야 한다.
