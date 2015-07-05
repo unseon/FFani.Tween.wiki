@@ -124,7 +124,7 @@ FFani.Mation (
 			)
 		).Start ();
 ```
-iTween의 경우 순차 애니메이션 기능이 없기 때문에 일일히 delay를 통해 시간차로 실행하도록 하였으나 FFani.Serial의 경우 단순히 애니메이션을 나열하는 것으로 간단히 구현이 가능하다.
+iTween의 경우 순차 애니메이션 기능이 없기 때문에 일일히 delay를 통해 시간차를 두고 실행하도록 설정해야 하나, FFani.Serial의 경우 단순히 애니메이션을 나열하는 것으로 순차 실행이 가능하다.
 
 #### 2. FFani.Parallel
 만약 두 개 이상의 애니메이션을 동시에 실행시키려면 FFani.Parallel을 이용한다.
@@ -251,6 +251,30 @@ FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 				()=>{
 					Debug.Log ("FFani.Action!!!");
 				}
+			),
+			FFani.Mation (
+				target: transform,
+				propertyName: "px",
+				to: 5.0f,
+				duration: 2.0f
+			)
+		).Start ();
+```
+### FFani.Prompt
+만약 순차 애니메이션 도중 특정 프로퍼티를 애니메이션 없이 즉시 바꿀 경우 FFani.Promt를 이용하면 편리하다.
+물론 위의 콜백 기능을 사용할 수도 있다.
+```
+		FFani.Serial (
+			FFani.Mation (
+				target: transform,
+				propertyName: "lry",
+				to: 360.0f,
+				duration: 2.0f
+			),
+			FFani.Prompt(
+				target: transform,
+				propertyName: "py",
+				to: 5.0f
 			),
 			FFani.Mation (
 				target: transform,
