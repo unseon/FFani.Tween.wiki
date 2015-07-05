@@ -285,6 +285,7 @@ FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 				to: 360.0f,
 				duration: 2.0f
 			),
+			// 애니메이션 없이 값을 즉시 바꿈
 			FFani.Prompt(
 				target: transform,
 				propertyName: "py",
