@@ -124,3 +124,82 @@ FFani.Mation (
 			)
 		).Start ();
 ```
+
+만약 두 개 이상의 애니메이션을 동시에 실행시키려면 FFani.Parallel을 이용한다.
+```
+		FFani.Parallel (
+			// 2초동안 회전
+			FFani.Mation (
+				target: transform,
+				propertyName: "lry",
+				to: 360.0f,
+				duration: 2.0f
+			),
+			// 회전하면서 동시에 이동
+			FFani.Mation (
+				target: transform,
+				propertyName: "px",
+				to: 5.0f,
+				duration: 2.0f
+			)
+		).Start ();
+```
+
+물론 FFani.Parallel안에 FFani.Serial을 넣거나 그 반대도 가능하다.
+
+주의!! 그룹 애니메이션 안에 있는 애니메이션은 Start를 직접 실행하지 않도록 할 것.
+
+### Step 4. from, to
+FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
+```
+		FFani.Mation (
+			target: transform,
+			propertyName: "px",
+			from: -5.0f,
+			to: 5.0f,
+			duration: 2.0f
+		).Start ();
+```
+- from, to 둘 다 지정할 경우: from 값에서 to 값으로 애니메이션 실행
+- to만 지정할 경우: 현재 값에서 to 값으로 애니메이션 실행
+- from만 지정할 경우: from 값에서 현재 값으로 애니메이션 실행
+
+### Step 5. 딜레이
+애니메이션을 딜레이 시키는 방법에는 두 가지가 있다.
+
+1. FFaniMation.delay
+
+```
+		FFani.Mation (
+			target: transform,
+			propertyName: "px",
+			from: -5.0f,
+			to: 5.0f,
+			// 2초 후에 애니메이션이 실행됨
+			delay: 2.0f,
+			duration: 2.0f
+		).Start ();
+```
+
+2. FFani.Sleep 이용
+그룹 애니메이션 상에서 FFani.Sleep을 이용하면 보다 가독성 있게 코딩가능하다.
+```
+		FFani.Serial (
+			FFani.Mation (
+				target: transform,
+				propertyName: "lry",
+				to: 360.0f,
+				duration: 2.0f
+			),
+			// 중간에 2초 쉬어줌
+			FFani.Sleep(
+				duration: 2.0f
+			),
+			FFani.Mation (
+				target: transform,
+				propertyName: "px",
+				to: 5.0f,
+				duration: 2.0f
+			)
+		).Start ();
+```
