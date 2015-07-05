@@ -203,3 +203,60 @@ FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
 			)
 		).Start ();
 ```
+
+### 콜백
+콜백 메커니즘에는 두 종류를 제공한다.
+#### 1. Remind
+FFaniMation.Remind를 이용하여 아래와 같이 람다를 등록한면 애니메이션 종료 후 람다가 실행된다.
+```
+		FFani.Mation (
+			target: transform,
+			propertyName: "px",
+			from: -5.0f,
+			to: 5.0f,
+			delay: 2.0f,
+			duration: 2.0f
+		).Remind(
+			()=> {
+				Debug.Log ("Animation Finished!!");
+			}
+		).Start ();
+```
+만약 종료시 뿐만 아니라 시작시, 도중정지시 콜백을 실행하고 싶다면 Remind 부분을 아래와 같이 작성한다.
+```
+		).Remind(
+			onStarted:	()=> {
+				Debug.Log ("Animation Started!!");
+			},
+			onStopped:	()=> {
+				Debug.Log ("Animation Stopped!!");
+			},
+			onFinished:	()=> {
+				Debug.Log ("Animation Finished!!");
+			}
+		).Start ();
+```
+#### 2. FFani.Action
+FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
+```
+		FFani.Serial (
+			FFani.Mation (
+				target: transform,
+				propertyName: "lry",
+				to: 360.0f,
+				duration: 2.0f
+			),
+			// 애니메이션 중간에 람다를 실행
+			FFani.Action(
+				()=>{
+					Debug.Log ("FFani.Action!!!");
+				}
+			),
+			FFani.Mation (
+				target: transform,
+				propertyName: "px",
+				to: 5.0f,
+				duration: 2.0f
+			)
+		).Start ();
+```
