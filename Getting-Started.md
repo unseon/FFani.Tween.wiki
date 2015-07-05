@@ -106,7 +106,6 @@ FFani.Mation (
 ### Step 3. 그룹 애니메이션
 #### 1. FFani.Serial
 두 개 이상의 FFaniMation을 순차적으로 플레이시킬 경우에는 FFani.Serial을 이용한다.
-
 ```
 		FFani.Serial (
 			// 2초동안 회전
@@ -125,6 +124,7 @@ FFani.Mation (
 			)
 		).Start ();
 ```
+iTween의 경우 순차 애니메이션 기능이 없기 때문에 일일히 delay를 통해 시간차로 실행하도록 하였으나 FFani.Serial을 단순히 애니메이션을 나열하는 것으로 간단히 구현이 가능하다.
 
 #### 2. FFani.Parallel
 만약 두 개 이상의 애니메이션을 동시에 실행시키려면 FFani.Parallel을 이용한다.
