@@ -180,6 +180,8 @@ FFaniMation.easingCurve에서 설정한다.
 			easingCurve: FFaniEasing.OutCubic
 		).Start ();
 ``` 
+Easing커브의 종류는 아래의 소스를 참조할 것
+https://github.com/unseon/FFani.Mation/blob/master/ExampleProject/Assets/Scripts/FFaniMation/FFaniMation.cs
 ### Step 6. 딜레이
 애니메이션을 딜레이 시키는 방법에는 두 가지가 있다.
 
