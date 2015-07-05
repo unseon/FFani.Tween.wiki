@@ -4,13 +4,13 @@
 4. 새 스크립트 C#을 작성한다. 이름은 HelloFFani.cs로 한다.
 5. void Start()함수에 아래와 같이 코드를 넣는다.
 
-    // Use this for initialization
-    void Start () {
-        FFani.Mation (
-            target: transform,
-            propertyName: "px",
-            to: 5.0f,
-            duration: 2
-        ).Start ();
-    }
+`    // Use this for initialization`
+    `void Start () {`
+        `FFani.Mation (`
+            `target: transform,`
+            `propertyName: "px",`
+            `to: 5.0f,`
+            `duration: 2`
+        `).Start ();`
+    `}`
 
