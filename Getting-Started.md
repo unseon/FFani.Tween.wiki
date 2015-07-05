@@ -274,7 +274,7 @@ FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 			)
 		).Start ();
 ```
-### Step 7.  FFani.Prompt
+### Step 8.  FFani.Prompt
 만약 순차 애니메이션 도중 특정 프로퍼티를 애니메이션 없이 즉시 바꿀 경우 FFani.Promt를 이용하면 편리하다.
 물론 위의 콜백 기능을 사용할 수도 있다.
 ```
