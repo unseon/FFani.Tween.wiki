@@ -167,7 +167,7 @@ FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
 ### Step 5. 딜레이
 애니메이션을 딜레이 시키는 방법에는 두 가지가 있다.
 
-1. FFaniMation.delay
+#### 1. FFaniMation.delay
 ```
 		FFani.Mation (
 			target: transform,
@@ -179,8 +179,8 @@ FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
 			duration: 2.0f
 		).Start ();
 ```
-2. FFani.Sleep 이용
-  그룹 애니메이션 상에서 FFani.Sleep을 이용하면 보다 가독성 있게 코딩가능하다.
+#### 2. FFani.Sleep 이용
+그룹 애니메이션 상에서 FFani.Sleep을 이용하면 보다 가독성 있게 코딩가능하다.
 ```
 		FFani.Serial (
 			FFani.Mation (
