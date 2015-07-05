@@ -1,4 +1,4 @@
-### First Step. 기본 이동
+### Step 1. 기본 이동
 #### 순서
 1. Unity에서 새 Scene을 작성한다.
 2. FFani.Mation을 임포트한다.
@@ -36,7 +36,7 @@
 			// to: 애니메이션 될 지점을 설정한다.
 			to: 5.0f,
 			// duration: 애니메이션 플레이 시간(초)을 설정한다.
-			duration: 2
+			duration: 2.0f
 		// FFaniMation.Start() 메서드로 애니메이션을 실행한다. 
 		).Start ();
 ```
@@ -45,3 +45,82 @@
 만약 GameObject.Transform만을 애니메이션 시킨다면 iTween쪽이 보다 깔끔하게 작성할 수 있다.
 - FFani.Mation의 경우 대상 컴포넌트를 명확히 지정해 주어야 한다.
 - 대상 프로퍼티 이름을 명확히 지정해 주어야 한다.
+
+### Step 2. propertyName 지정시 축약형을 이용
+오브젝트를 x, y, z 축 기준으로 회전하려면 아래와 같이 한다.
+
+```
+FFani.Mation (
+    target: transform,
+    propertyName: "localRotation.eulerAngles.y",
+    to: 360.0f,
+    duration: 2.0f
+).Start ();
+```
+Transform.localRotation이 Quaternion형이기 때문에 eulerAngles를 이용하여 축 방향 회전이 가능하다.
+단순히 회전하나 시키는 데 이런 식으로 변수를 지정하면 매우 귀찮기 때문에 Transform에 한해서 축약형을 제공한다.
+
+```
+FFani.Mation (
+    target: transform,
+    propertyName: "lry",
+    to: 360.0f,
+    duration: 2.0f
+).Start ();
+```
+
+이외에도 다음과 같은 축약형을 제공한다.
+```
+	public static Dictionary<string, string> transformShortName = new Dictionary<string, string> {
+		{"lpos", "localPosition"},
+		{"lpx", "localPosition.x"},
+		{"lpy", "localPosition.y"},
+		{"lpz", "localPosition.z"},
+		{"lrot", "localRotation.eulerAngles"},
+		{"lrx", "localRotation.eulerAngles.x"},
+		{"lry", "localRotation.eulerAngles.y"},
+		{"lrz", "localRotation.eulerAngles.z"},
+		{"lscl", "localScale"},
+		{"lsx", "localScale.x"},
+		{"lsy", "localScale.y"},
+		{"lsz", "localScale.z"},
+		{"wpos", "position"},
+		{"wpx", "position.x"},
+		{"wpy", "position.y"},
+		{"wpz", "position.z"},
+		{"wrot", "rotation.eulerAngles"},
+		{"wrx", "rotation.eulerAngles.x"},
+		{"wry", "rotation.eulerAngles.y"},
+		{"wrz", "rotation.eulerAngles.z"},
+		{"pos", "position"},
+		{"px", "position.x"},
+		{"py", "position.y"},
+		{"pz", "position.z"},
+		{"rot", "rotation.eulerAngles"},
+		{"rx", "rotation.eulerAngles.x"},
+		{"ry", "rotation.eulerAngles.y"},
+		{"rz", "rotation.eulerAngles.z"},
+	};
+```
+
+### Step 3. 그룹 애니메이션
+두 개 이상의 FFaniMation을 순차적으로 플레이시킬 경우에는 FFani.Serial을 이용한다.
+
+```
+		FFani.Serial (
+			// 2초동안 회전
+			FFani.Mation (
+				target: transform,
+				propertyName: "lry",
+				to: 360.0f,
+				duration: 2.0f
+			),
+			// 회전 후 이동
+			FFani.Mation (
+				target: transform,
+				propertyName: "px",
+				to: 5.0f,
+				duration: 2.0f
+			)
+		).Start ();
+```
