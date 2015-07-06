@@ -1,14 +1,14 @@
 ### Step 1. 기본 이동
 #### 순서
 1. Unity에서 새 Scene을 작성한다.
-2. FFani.Mation을 임포트한다.
+2. FFaniTween.unitypackage를 임포트한다.
 3. 새 큐브를 하나 생성한다. Position을 0, 0, 0으로 한다.
 4. 새 스크립트 C#을 작성한다. 이름은 HelloFFani.cs로 한다.
 5. void Start()함수에 아래와 같이 코드를 넣는다.
 ```
 	// Use this for initialization
 	void Start () {
-		FFani.Mation (
+		FFani.Tween (
 			target: transform,
 			propertyName: "position.x",
 			to: 5.0f,
@@ -18,9 +18,9 @@
 ```
 6. HelloFFani.cs를 큐브의 컴포넌트에 붙인다.
 7. Play를 실행시키면 큐브가 이동하고 있는 것을 볼 수 있다.
-8. 만약 다른 오브젝트의 컴포넌트를 애니메이션 시키고 싶을 때에는 FFani.Mation의 target에 다른 오브젝트의 컴포넌트를 넣으면 된다.
+8. 만약 다른 오브젝트의 컴포넌트를 애니메이션 시키고 싶을 때에는 FFani.Tween의 target에 다른 오브젝트의 컴포넌트를 넣으면 된다.
 ```
-		FFani.Mation (
+		FFani.Tween (
 			target: GameObject.Find("OtherObject").transform,
 
 ```
@@ -28,7 +28,7 @@
 #### 코드 설명
 ```
 		// FFaniMation 클래스의 인스턴스를 생성한다.
-		FFani.Mation (
+		FFani.Tween (
 			// target: 대상 컴포넌트를 지정한다.
 			target: transform,
 			// property: 컴포넌트의 멤버를 지정한다.
@@ -42,7 +42,7 @@
 ```
 
 #### iTween과의 차이점
-- FFani.Mation의 경우 대상 컴포넌트를 명확히 지정해 주어야 한다.
+- FFani.Tween의 경우 대상 컴포넌트를 명확히 지정해 주어야 한다.
 - 대상 프로퍼티 이름을 명확히 지정해 주어야 한다.
 만약 GameObject.Transform만을 애니메이션 시킨다면 iTween쪽이 보다 깔끔하게 작성할 수 있다.  그러나 대상을 위와같이 명확히 함으로써 Component의 타입에 관계없이 public property에 접근이 가능하다. 위와 같은 문제점을 보완하기 위해 축약형을 도입하였다. 
 
@@ -50,7 +50,7 @@
 오브젝트를 x, y, z 축 기준으로 회전하려면 아래와 같이 한다.
 
 ```
-FFani.Mation (
+FFani.Tween (
     target: transform,
     propertyName: "localRotation.eulerAngles.y",
     to: 360.0f,
@@ -61,7 +61,7 @@ Transform.localRotation이 Quaternion형이기 때문에 eulerAngles를 이용�
 단순히 회전 하나 시키는 데에 이런 식으로 변수를 지정하면 매우 귀찮기 때문에 Transform에 한해서 축약형을 제공한다.
 
 ```
-FFani.Mation (
+FFani.Tween (
     target: transform,
     // "localRotation.eulerAngles.y"의 축약형
     propertyName: "lry",
@@ -110,14 +110,14 @@ FFani.Mation (
 ```
 		FFani.Serial (
 			// 2초동안 회전
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "lry",
 				to: 360.0f,
 				duration: 2.0f
 			),
 			// 회전 후 이동
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "px",
 				to: 5.0f,
@@ -132,14 +132,14 @@ iTween의 경우 순차 애니메이션 기능이 없기 때문에 일일히 del
 ```
 		FFani.Parallel (
 			// 2초동안 회전
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "lry",
 				to: 360.0f,
 				duration: 2.0f
 			),
 			// 회전하면서 동시에 이동
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "px",
 				to: 5.0f,
@@ -153,9 +153,9 @@ iTween의 경우 순차 애니메이션 기능이 없기 때문에 일일히 del
 주의!! 그룹 애니메이션 안에 있는 애니메이션은 Start를 직접 실행하지 않도록 할 것.
 
 ### Step 4. from, to
-FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
+FFani.Tween안에서 from, to를 지정하거나 생략이 가능하다.
 ```
-		FFani.Mation (
+		FFani.Tween (
 			target: transform,
 			propertyName: "px",
 			from: -5.0f,
@@ -170,7 +170,7 @@ FFani.Mation안에서 from, to를 지정하거나 생략이 가능하다.
 ### Step 5. Easing 커브 설정
 FFaniMation.easingCurve에서 설정한다.
 ```
-		FFani.Mation (
+		FFani.Tween (
 			target: transform,
 			propertyName: "px",
 			to: 5.0f,
@@ -181,13 +181,13 @@ FFaniMation.easingCurve에서 설정한다.
 		).Start ();
 ``` 
 Easing커브의 종류는 아래의 소스를 참조할 것
-https://github.com/unseon/FFani.Mation/blob/master/ExampleProject/Assets/Scripts/FFaniMation/FFaniMation.cs
+https://github.com/unseon/FFani.Tween/blob/master/ExampleProject/Assets/Scripts/FFaniMation/FFaniMation.cs
 ### Step 6. 딜레이
 애니메이션을 딜레이 시키는 방법에는 두 가지가 있다.
 
 #### 1. FFaniMation.delay
 ```
-		FFani.Mation (
+		FFani.Tween (
 			target: transform,
 			propertyName: "px",
 			from: -5.0f,
@@ -201,7 +201,7 @@ https://github.com/unseon/FFani.Mation/blob/master/ExampleProject/Assets/Scripts
 그룹 애니메이션 상에서 FFani.Sleep을 이용하면 보다 가독성 있게 코딩가능하다.
 ```
 		FFani.Serial (
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "lry",
 				to: 360.0f,
@@ -211,7 +211,7 @@ https://github.com/unseon/FFani.Mation/blob/master/ExampleProject/Assets/Scripts
 			FFani.Sleep(
 				duration: 2.0f
 			),
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "px",
 				to: 5.0f,
@@ -225,7 +225,7 @@ https://github.com/unseon/FFani.Mation/blob/master/ExampleProject/Assets/Scripts
 #### 1. Remind
 FFaniMation.Remind를 이용하여 아래와 같이 람다를 등록한면 애니메이션 종료 후 람다가 실행된다.
 ```
-		FFani.Mation (
+		FFani.Tween (
 			target: transform,
 			propertyName: "px",
 			from: -5.0f,
@@ -256,7 +256,7 @@ FFaniMation.Remind를 이용하여 아래와 같이 람다를 등록한면 애�
 FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 ```
 		FFani.Serial (
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "lry",
 				to: 360.0f,
@@ -268,7 +268,7 @@ FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 					Debug.Log ("FFani.Action!!!");
 				}
 			),
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "px",
 				to: 5.0f,
@@ -281,7 +281,7 @@ FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 물론 위의 콜백 기능을 사용할 수도 있다.
 ```
 		FFani.Serial (
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "lry",
 				to: 360.0f,
@@ -293,7 +293,7 @@ FFani.Serial상에서 코딩의 가독성을 위해 제공된 함수
 				propertyName: "py",
 				to: 5.0f
 			),
-			FFani.Mation (
+			FFani.Tween (
 				target: transform,
 				propertyName: "px",
 				to: 5.0f,
