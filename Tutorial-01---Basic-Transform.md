@@ -13,7 +13,6 @@
 5. Create new C# script and name it "BasicTransform"
 
 6. Open the BasicTransform script and add code
-
 ```C#
 using UnityEngine;
 using System.Collections;
@@ -30,7 +29,6 @@ public class BasicTransform : MonoBehaviour {
 	}
 }
 ```
-
 7. Add BasicTransform to Main
 
 8. Bind OnClick() of the Button to BasicTransform.OnMoveSphere of Main
