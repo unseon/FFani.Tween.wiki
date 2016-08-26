@@ -36,3 +36,31 @@
 9. Play
 
 ![Play](basic_transform01.gif)
+
+10. Add Other 2 buttons "Rotate Cube", "Fade Button"
+
+11. Add a cube "Cube" and a button "Button"
+
+12. Add Button Handler in the BasicTransform script
+
+    ```C#
+	    public void OnRotateCube() {
+			FFani.Tween(
+				target: GameObject.Find("Cube").GetComponent<Transform>(),
+				propertyName: "localRotation.eulerAngles.y",
+				to: 360.0f,
+				easingCurve: FFaniEasing.InOutQuad
+			).Start();
+		}
+
+		public void OnFadeButton() {
+			FFani.Tween(
+				target: GameObject.Find("Button").GetComponent<Image>(),
+				propertyName: "color.a",
+				to: 0.0f,
+				easingCurve: FFaniEasing.InOutQuad
+			).Start();
+		}
+    ```
+
+13. Play
