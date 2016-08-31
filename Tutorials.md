@@ -1,3 +1,3 @@
 # Tutorials
 
-[Tutorial 01 Basic Tweening]
+[[Tutorial 01 Basic Tweening]]
