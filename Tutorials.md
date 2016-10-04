@@ -2,8 +2,12 @@
 
 [[Tutorial 01 Basic Tweening]]
 
+Loop, Easing
+
 Grouping
 
-Callback, Delaying, Action
+Callback, Action
 
 Moment
+
+Macanim
